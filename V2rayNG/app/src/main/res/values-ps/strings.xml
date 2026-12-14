@@ -282,7 +282,6 @@
     <string name="title_oss_license">د خلاصې سرچینې جوازونه</string>
     <string name="title_translators">ژباړونکي</string>
     <string name="title_tg_channel">د ټلګرام چینل</string>
-    <string name="title_donate">مالي ملاتړ</string>
     <string name="title_pref_promotion">ترویج</string>
     <string name="title_pref_auto_update_subscription">ګډونونه په اتوماتيک ډول تازه کول</string>
     <string name="summary_pref_auto_update_subscription">ستاسو ګډونونه په شالید کې په ټاکلو واټنونو کې په اتوماتيک ډول تازه کوي. د وسیلې پورې اړه لري، ښايي دا ځانګړتیا تل کار ونه کړي</string>
@@ -486,7 +485,6 @@
     <string name="acc_download_file">د منابعو فایلونه ښکته کول</string>
     <string name="acc_qr_code">QR کوډ</string>
     <string name="acc_copy_log">لاګ کاپي کول</string>
-    <string name="acc_copy_address">د %1$s پته کاپي کول</string>
     <string name="acc_clear_log">لاګ پاکول</string>
     <string name="acc_add_rule">د روټینګ قاعده زیاتول</string>
     <string name="acc_start">خدمت پیلول</string>
