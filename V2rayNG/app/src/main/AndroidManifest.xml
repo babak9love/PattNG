@@ -227,10 +227,12 @@
         <activity
             android:name=".ui.shortcut.ScScannerActivity"
             android:exported="false" />
+        <!-- Reachable from ADB (DUMP permission); other apps cannot start it. -->
         <activity
             android:name=".ui.shortcut.ScSwitchActivity"
             android:excludeFromRecents="true"
-            android:exported="false"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
             android:process=":daemon"
             android:theme="@style/AppThemeDayNight.NoActionBar.Translucent" />
         <activity

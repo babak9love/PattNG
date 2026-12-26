@@ -83,11 +83,6 @@ sealed interface MainAction {
     data class ShareFullContent(val guid: String) : MainAction
     data object DismissQRCodeDialog : MainAction
 
-    /** PattNG: the Donate dialog's copy button of [address], one of AppConfig.DONATION_WALLETS. */
-    data class CopyDonationAddress(val address: String) : MainAction
-    /** PattNG: the Donate dialog's link of the author's ID, AppConfig.AUTHOR_TELEGRAM_URL. */
-    data object OpenAuthorTelegram : MainAction
-
     data class ImportBatchConfig(val configText: String) : MainAction
 
     data class LocateHandled(val target: LocateTarget) : MainAction

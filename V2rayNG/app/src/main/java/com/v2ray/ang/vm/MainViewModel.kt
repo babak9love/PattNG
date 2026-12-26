@@ -25,6 +25,7 @@ import com.v2ray.ang.extension.isComplexType
 import com.v2ray.ang.extension.matchesPattern
 import com.v2ray.ang.extension.moveItem
 import com.v2ray.ang.handler.AngConfigManager
+import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.MainServiceEvent
 import com.v2ray.ang.ui.mobile.main.MainStatus
@@ -397,9 +398,7 @@ class MainViewModel(
             is MainAction.ImportManually,
             MainAction.RestartService,
             MainAction.LocateSelectedServer,
-            is MainAction.EditServer,
-            is MainAction.CopyDonationAddress,
-            MainAction.OpenAuthorTelegram -> {
+            is MainAction.EditServer -> {
                 // Handled by Activity via its onAction lambda
             }
         }
@@ -1096,6 +1095,26 @@ class MainViewModel(
         if (cancelled) cancelPendingTestResults()
         resetTestStatus()
         viewModelScope.launch(ioDispatcher) {
+            if (!cancelled) {
+                if (MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_REMOVE_INVALID_AFTER_TEST, false)) {
+                    try {
+                        removeInvalidServerInternal()
+                    } catch (cancelledEx: CancellationException) {
+                        throw cancelledEx
+                    } catch (e: Exception) {
+                        LogUtil.e(AppConfig.TAG, "Auto remove invalid after test failed", e)
+                    }
+                }
+                if (MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_SORT_AFTER_TEST, false)) {
+                    try {
+                        sortByTestResultsInternal()
+                    } catch (cancelledEx: CancellationException) {
+                        throw cancelledEx
+                    } catch (e: Exception) {
+                        LogUtil.e(AppConfig.TAG, "Auto sort after test failed", e)
+                    }
+                }
+            }
             cacheMutex.withLock { groupDataCache.clear() }
             reloadAllGroups(_uiState.value.groups.map { it.id })
         }
